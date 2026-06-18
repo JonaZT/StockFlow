@@ -1,8 +1,15 @@
+using StockFlow.Api.Data;
+using Microsoft.EntityFrameworkCore; //Para usar Entity Framework Core y configurar la conexión a la base de datos
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+//Añadimos servicios al contenedor de dependencias. Esto es donde se configuran los servicios que la aplicación va a usar, como controladores, bases de datos, etc.
 builder.Services.AddControllers();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("DefaultConnection"), //DefaultConnection es el nombre de la cadena de conexión que se encuentra en appsettings.json
+        ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection")) //AutoDetect detecta automáticamente la versión del servidor MySQL para configurar correctamente Entity Framework Core
+    ));
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 

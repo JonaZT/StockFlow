@@ -3,6 +3,8 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+Mentalidad //Lo ponemos sin .txt para que se aplique a todo el proyecto, no solo a la raíz
+
 # dotenv files
 .env
 
