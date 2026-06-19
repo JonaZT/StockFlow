@@ -13,4 +13,5 @@ public class AppDbContext : DbContext //DbContext es la clase base para trabajar
     }
 
     public DbSet<Product> Products { get; set; } //DbSet representa una colección de entidades del tipo Product en la base de datos
+    public DbSet<Category> Categories { get; set; } //DbSet representa una colección de entidades del tipo Category en la base de datos
 }

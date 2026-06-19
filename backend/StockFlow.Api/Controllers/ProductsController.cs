@@ -31,7 +31,8 @@ public class ProductsController : ControllerBase
                 Id = product.Id,
                 Name = product.Name,
                 Price = product.Price,
-                Stock = product.Stock
+                Stock = product.Stock,
+                CategoryId = product.CategoryId
             });
         
     }
@@ -44,7 +45,8 @@ public class ProductsController : ControllerBase
     {
         Name = dto.Name,
         Price = dto.Price,
-        Stock = dto.Stock
+        Stock = dto.Stock,
+        CategoryId = dto.CategoryId
     };
         _context.Products.Add(product); 
         await _context.SaveChangesAsync();
@@ -65,7 +67,8 @@ public class ProductsController : ControllerBase
             Id = product.Id,
             Name = product.Name,
             Price = product.Price,
-            Stock = product.Stock
+            Stock = product.Stock,
+            CategoryId = product.CategoryId
         };
             return Ok(response); //Lo que la API devuelve al cliente
     }
@@ -79,6 +82,7 @@ public class ProductsController : ControllerBase
         existing.Name = dto.Name;
         existing.Price = dto.Price;
         existing.Stock = dto.Stock;
+        existing.CategoryId = dto.CategoryId;
         await _context.SaveChangesAsync();
 
         return NoContent(); //Devuelve un 204 indicando que la actualización fue exitosa pero no hay contenido para devolver

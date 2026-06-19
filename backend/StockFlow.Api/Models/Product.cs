@@ -8,4 +8,6 @@ public class Product
     public string Name { get; set; } = string.Empty;
     public decimal Price { get; set; }
     public int Stock { get; set; }
+    //Relación con categorías (un producto pertenece a una categoría)
+    public int CategoryId { get; set; } //Clave foránea para la categoría
 }
