@@ -72,7 +72,7 @@ public class ProductsController : ControllerBase
         };
             return Ok(response); //Lo que la API devuelve al cliente
     }
-
+    
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, [FromBody] ProductCreateDto dto) //Metodo que recibe un id por la ruta y un producto por el cuerpo de la petición ([FromBody]) para actualizar el producto correspondiente en la base de datos
     {   
