@@ -8,6 +8,7 @@ const name = ref('')
 const price = ref(0)
 const stock = ref(0)
 const categoryId = ref(0)
+const productIdToDelete = ref(0) // Nuevo estado para el ID del producto a eliminar
 
 onMounted(async () => {
   const response = await productService.getAll()
@@ -26,6 +27,12 @@ const createProduct = async () => {
   console.log(response)
   products.value.push(response.data) // Agregamos el nuevo producto a la lista
 }
+const deleteProduct = async () => {
+  
+  const response = await productService.remove(productIdToDelete.value) 
+  console.log(response)
+  products.value = products.value.filter(p => p.id !== productIdToDelete.value)
+}
 </script>
 
 <template>
@@ -43,6 +50,12 @@ const createProduct = async () => {
     <input v-model.number="stock" type="number" placeholder="Stock" required />
     <input v-model.number="categoryId" type="number" placeholder="Category ID"/>
     <button type="submit">Create Product</button>
+  </form>
+
+  <h2>Delete product</h2>
+  <form @submit.prevent="deleteProduct">
+    <input v-model.number="productIdToDelete" type="number" placeholder="Product ID to delete" required />
+    <button type="submit">Delete Product</button>
   </form>
   
 </template>
