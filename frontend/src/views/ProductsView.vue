@@ -32,6 +32,7 @@ const deleteProduct = async () => {
   const response = await productService.remove(productIdToDelete.value) 
   console.log(response)
   products.value = products.value.filter(p => p.id !== productIdToDelete.value)
+  //products repre
 }
 </script>
 
